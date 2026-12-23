@@ -18,9 +18,6 @@ def parse_listen(listen: str | None) -> tuple[str, int]:
     return host, int(port or 8099)
 
 
-# A client reaches this server over stdio when it starts the server itself, and over http when the
-# server runs on its own. The command line is asked first, then the environment, then the config
-# that an earlier version wrote.
 def resolve_transport(*candidates: str | None) -> str:
     """First of CLI / env / leftover config; default stdio."""
     for value in candidates:
