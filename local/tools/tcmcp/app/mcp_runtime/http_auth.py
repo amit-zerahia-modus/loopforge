@@ -64,7 +64,7 @@ class BearerTokenASGI:
             return
         response = JSONResponse(
             {"error": "unauthorized", "hint": "Authorization: Bearer <TCMCP_AUTH_TOKEN>"},
-            status_code=401,
+            status_code=403,
             headers={"WWW-Authenticate": "Bearer"},
         )
         await response(scope, receive, send)
